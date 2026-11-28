@@ -1,0 +1,9 @@
+quantization:
+  mode: int8_ptq
+  granularity: per_channel    # per_tensor | per_channel
+  symmetric_weights: true
+  calibration:
+    method: minmax            # minmax | percentile | entropy
+    percentile: 99.99
+    num_samples: 500
+    dataset: data/calibration

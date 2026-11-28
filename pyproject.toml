@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgeai-compiler"
+version = "0.1.0"
+description = "Hardware-aware neural network compilation and benchmarking toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "onnx>=1.15",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+runtime = ["onnxruntime>=1.17"]
+viz = ["matplotlib>=3.7", "graphviz>=0.20"]
+tracking = ["mlflow>=2.10"]
+yolo = ["ultralytics>=8.0", "opencv-python>=4.8"]
+dev = ["pytest>=7.4", "ruff>=0.3", "mypy>=1.8"]
+
+[project.scripts]
+edgeai-inspect = "edgeai.cli:inspect_main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/numerical", "tests/integration"]
+pythonpath = ["python"]
+
+[tool.ruff]
+line-length = 100
